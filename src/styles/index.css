@@ -1,0 +1,486 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* ------------------------------------------------------------------ */
+/* Swallow design tokens                                               */
+/* Brand palette: turquoise, lapis, gold, watermelon, cream             */
+/* ------------------------------------------------------------------ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans:
+    'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
+  --font-mono:
+    'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono',
+    monospace;
+
+  /* Turquoise — primary brand colour (#0F9DB5) */
+  --color-turquoise-50: #e8f7fa;
+  --color-turquoise-100: #c6ebf2;
+  --color-turquoise-200: #8fd8e4;
+  --color-turquoise-300: #55c0d2;
+  --color-turquoise-400: #22a9bf;
+  --color-turquoise-500: #0f9db5;
+  --color-turquoise-600: #0b7e93;
+  --color-turquoise-700: #0a6678;
+  --color-turquoise-800: #0b5261;
+  --color-turquoise-900: #0c434f;
+
+  /* Lapis blue (#0D214A) */
+  --color-lapis-50: #eef2fb;
+  --color-lapis-100: #d8e0f4;
+  --color-lapis-200: #b3c2e6;
+  --color-lapis-300: #8198cf;
+  --color-lapis-400: #4f6cae;
+  --color-lapis-500: #2d4a8a;
+  --color-lapis-600: #1d356b;
+  --color-lapis-700: #132855;
+  --color-lapis-800: #0d214a;
+  --color-lapis-900: #0a1a3b;
+  --color-lapis-950: #07142e;
+
+  /* Gold (#E5A823) */
+  --color-gold-50: #fdf6e3;
+  --color-gold-100: #faeac0;
+  --color-gold-200: #f5d685;
+  --color-gold-300: #efc255;
+  --color-gold-400: #eab236;
+  --color-gold-500: #e5a823;
+  --color-gold-600: #c98e12;
+  --color-gold-700: #a06e0d;
+  --color-gold-800: #7a530d;
+
+  /* Watermelon (#0D7303) */
+  --color-melon-50: #eaf8e8;
+  --color-melon-100: #cdf0c9;
+  --color-melon-200: #9fe19a;
+  --color-melon-300: #6fd068;
+  --color-melon-400: #43b83e;
+  --color-melon-500: #239a1f;
+  --color-melon-600: #0d7303;
+  --color-melon-700: #0b5f02;
+  --color-melon-800: #0a4a03;
+  --color-melon-900: #0a3604;
+
+  /* Cream (#F0DFBD) */
+  --color-cream-50: #fdfaf3;
+  --color-cream-100: #faf3e4;
+  --color-cream-200: #f0dfbd;
+  --color-cream-300: #e6d0a2;
+  --color-cream-400: #d5ba82;
+  --color-cream-500: #bd9f66;
+
+  /* Mascot feather colours (shared by the mascot and its patterns) */
+  --color-swallow-back: #22395c;
+  --color-swallow-back-dark: #16274a;
+  --color-swallow-outline: #13233e;
+  --color-swallow-orange: #f2692c;
+  --color-swallow-orange-soft: #f58c55;
+  --color-swallow-belly: #fbf6ea;
+  --color-swallow-beak: #f6b23e;
+
+  --shadow-soft: 0 10px 30px -12px rgb(13 33 74 / 0.2);
+  --shadow-lift: 0 18px 44px -18px rgb(13 33 74 / 0.32);
+
+  --animate-float: float 4.5s ease-in-out infinite;
+  --animate-wave: wave 1.3s ease-in-out infinite;
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+  --animate-fade: fade 0.25s ease-out both;
+  --animate-sheet: sheet-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  --animate-twinkle: twinkle 2.4s ease-in-out infinite;
+  --animate-z: zfloat 2.8s ease-in-out infinite;
+  --animate-ring: ring 2.2s ease-out infinite;
+}
+
+/* Semantic tokens — switch with the .dark class on <html> */
+@theme inline {
+  --color-bg: var(--sw-bg);
+  --color-surface: var(--sw-surface);
+  --color-surface-2: var(--sw-surface-2);
+  --color-ink: var(--sw-ink);
+  --color-ink-soft: var(--sw-ink-soft);
+  --color-muted: var(--sw-muted);
+  --color-line: var(--sw-line);
+  --color-primary: var(--sw-primary);
+  --color-primary-hover: var(--sw-primary-hover);
+  --color-primary-soft: var(--sw-primary-soft);
+  --color-on-primary: var(--sw-on-primary);
+  --color-accent: var(--sw-accent);
+  --color-accent-soft: var(--sw-accent-soft);
+  --color-on-accent: var(--sw-on-accent);
+  --color-melon: var(--sw-melon);
+  --color-melon-soft: var(--sw-melon-soft);
+  --color-wrong: var(--sw-wrong);
+  --color-wrong-soft: var(--sw-wrong-soft);
+  --color-focus: var(--sw-focus);
+  --color-scrim: var(--sw-scrim);
+}
+
+:root {
+  color-scheme: light;
+  --sw-bg: #fbf6ec;
+  --sw-surface: #ffffff;
+  --sw-surface-2: #f4ecdd;
+  --sw-ink: #0d214a;
+  --sw-ink-soft: #41527a;
+  --sw-muted: #5b6887;
+  --sw-line: #e4d8c1;
+  --sw-primary: #0b7e93;
+  --sw-primary-hover: #096a7c;
+  --sw-primary-soft: #ddf1f5;
+  --sw-on-primary: #ffffff;
+  --sw-accent: #e5a823;
+  --sw-accent-soft: #faeac0;
+  --sw-on-accent: #2a1c00;
+  --sw-melon: #0d7303;
+  --sw-melon-soft: #dff2dc;
+  --sw-wrong: #b3261a;
+  --sw-wrong-soft: #fde7e2;
+  --sw-focus: #a06e0d;
+  --sw-scrim: rgb(7 20 46 / 0.55);
+  --sw-ring-track: #e9e0cd;
+  --sw-primary-edge: #075a69;
+  --sw-line-edge: #d3c5a8;
+}
+
+/* Palette overrides */
+html[data-palette='gold'] {
+  --sw-primary: #c98e12;
+  --sw-primary-hover: #a06e0d;
+  --sw-primary-soft: #faeac0;
+  --sw-primary-edge: #a06e0d;
+  --sw-focus: #a06e0d;
+  --sw-accent: #0f9db5;
+  --sw-accent-soft: #ddf1f5;
+}
+html.dark[data-palette='gold'] {
+  --sw-primary: #f2c258;
+  --sw-primary-hover: #f5d685;
+  --sw-primary-soft: #3d2f0d;
+  --sw-primary-edge: #c98e12;
+  --sw-focus: #f2c258;
+  --sw-accent: #4cc0d4;
+  --sw-accent-soft: #10374a;
+}
+html[data-palette='lapis'] {
+  --sw-primary: #1d356b;
+  --sw-primary-hover: #132855;
+  --sw-primary-soft: #d8e0f4;
+  --sw-primary-edge: #0d214a;
+  --sw-focus: #a06e0d;
+  --sw-accent: #e5a823;
+  --sw-accent-soft: #faeac0;
+}
+html.dark[data-palette='lapis'] {
+  --sw-primary: #8198cf;
+  --sw-primary-hover: #b3c2e6;
+  --sw-primary-soft: #142b5a;
+  --sw-primary-edge: #4f6cae;
+  --sw-focus: #f2c258;
+  --sw-accent: #f2c258;
+  --sw-accent-soft: #3d2f0d;
+}
+
+.dark {
+  color-scheme: dark;
+  --sw-bg: #07142e;
+  --sw-surface: #0e2148;
+  --sw-surface-2: #142b5a;
+  --sw-ink: #f6f0e3;
+  --sw-ink-soft: #c2cde4;
+  --sw-muted: #9fadcb;
+  --sw-line: #24396b;
+  --sw-primary: #4cc0d4;
+  --sw-primary-hover: #6fd0e0;
+  --sw-primary-soft: #10374a;
+  --sw-on-primary: #04202a;
+  --sw-accent: #f2c258;
+  --sw-accent-soft: #3d2f0d;
+  --sw-on-accent: #1f1500;
+  --sw-melon: #74d568;
+  --sw-melon-soft: #123b17;
+  --sw-wrong: #ffa08f;
+  --sw-wrong-soft: #431a14;
+  --sw-focus: #f2c258;
+  --sw-scrim: rgb(2 8 20 / 0.7);
+  --sw-ring-track: #1b3160;
+  --sw-primary-edge: #2b8fa3;
+  --sw-line-edge: #162a52;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100dvh;
+    margin: 0;
+    background-color: var(--sw-bg);
+    color: var(--sw-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior-y: none;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--sw-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-gold-200);
+    color: #0d214a;
+  }
+
+  button,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  /* Soft, brand-tinted page backdrop used behind the app shell. */
+  .app-backdrop {
+    background-color: var(--sw-bg);
+    background-image:
+      radial-gradient(1100px 420px at 110% -8%, rgb(15 157 181 / 0.14), transparent 62%),
+      radial-gradient(900px 380px at -12% 0%, rgb(229 168 35 / 0.14), transparent 60%);
+    background-repeat: no-repeat;
+  }
+
+  .dark .app-backdrop {
+    background-image:
+      radial-gradient(1100px 420px at 110% -8%, rgb(15 157 181 / 0.22), transparent 62%),
+      radial-gradient(900px 380px at -12% 0%, rgb(229 168 35 / 0.12), transparent 60%);
+  }
+
+  /* Bottom sheet / dialog built on <dialog>. */
+  .sw-sheet {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    color: var(--sw-ink);
+    overflow: visible;
+  }
+
+  .sw-sheet::backdrop {
+    background: var(--sw-scrim);
+    backdrop-filter: blur(3px);
+    animation: fade 0.2s ease-out both;
+  }
+
+  .sw-sheet[open] {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  @media (min-width: 640px) {
+    .sw-sheet[open] {
+      align-items: center;
+      padding: 1.5rem;
+    }
+  }
+
+  .sw-sheet-panel {
+    width: 100%;
+    max-width: 32rem;
+    max-height: min(86dvh, 44rem);
+    overflow-y: auto;
+    background: var(--sw-surface);
+    border: 1px solid var(--sw-line);
+    border-radius: 1.75rem 1.75rem 0 0;
+    box-shadow: var(--shadow-lift);
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: sheet-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+
+  @media (min-width: 640px) {
+    .sw-sheet-panel {
+      border-radius: 1.75rem;
+      animation: fade 0.22s ease-out both;
+    }
+  }
+
+  .safe-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Liquid Glass — Apple-style translucent, refractive surfaces        */
+  /* ---------------------------------------------------------------- */
+  .liquid-glass {
+    position: relative;
+    isolation: isolate;
+    background: color-mix(in srgb, var(--sw-surface) 58%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid color-mix(in srgb, var(--sw-ink) 14%, transparent);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in srgb, #ffffff 42%, transparent),
+      inset 0 -1px 0 0 color-mix(in srgb, var(--sw-ink) 10%, transparent),
+      0 10px 30px -14px color-mix(in srgb, var(--sw-ink) 28%, transparent);
+  }
+
+  .dark .liquid-glass {
+    background: color-mix(in srgb, var(--sw-surface) 46%, transparent);
+    border-color: color-mix(in srgb, #ffffff 16%, transparent);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in srgb, #ffffff 20%, transparent),
+      inset 0 -1px 0 0 color-mix(in srgb, #000000 30%, transparent),
+      0 10px 30px -14px rgb(0 0 0 / 0.45);
+  }
+
+  /* Specular highlight layer (optional child .liquid-glass__sheen) */
+  .liquid-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      160deg,
+      color-mix(in srgb, #ffffff 22%, transparent) 0%,
+      transparent 45%
+    );
+    mix-blend-mode: screen;
+    opacity: 0.6;
+  }
+
+  .dark .liquid-glass::before {
+    background: linear-gradient(
+      160deg,
+      color-mix(in srgb, #ffffff 14%, transparent) 0%,
+      transparent 50%
+    );
+    opacity: 0.45;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .liquid-glass {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0.4;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes zfloat {
+  0% {
+    opacity: 0;
+    transform: translate(0, 6px) scale(0.85);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(10px, -14px) scale(1.05);
+  }
+}
+
+@keyframes ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
