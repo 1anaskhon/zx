@@ -1,32 +1,58 @@
-name: Build APK
+name: Build Debug APK
 
 on:
   workflow_dispatch:
   push:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: swallow-app
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up JDK
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: swallow-app/package-lock.json
+
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17' # Loyiha talabiga qarab 17 yoki 21
+          java-version: '17'
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-        # Agar muammo davom etsa, ortiqcha/eski versiya parametrlarini vaqtincha olib tashlang
+
+      - name: Install web dependencies & build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Ensure Capacitor Android project & sync
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug
+        working-directory: swallow-app/android
+        run: chmod +x gradlew && ./gradlew assembleDebug --stacktrace
 
-      - name: Upload APK
+      - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: app-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: swallow-debug-apk
+          path: swallow-app/android/app/build/outputs/apk/debug/app-debug.apk
